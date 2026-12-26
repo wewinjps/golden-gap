@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Golden Gap — methodology note</title>
+<style>body{margin:0;background:#fbfaf7;color:#1c1c1c;font-family:Georgia,'Times New Roman',serif;line-height:1.62}main{max-width:820px;margin:0 auto;padding:34px 24px 60px}h1{font-size:34px;line-height:1.12;margin:.2em 0 .3em}h2{font-size:24px;margin:1.6em 0 .4em}p,li{font-size:16.5px}table{border-collapse:collapse;width:100%;margin:14px 0;font:14px/1.45 system-ui,sans-serif}th,td{border:1px solid #ddd6c5;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f1eee5}code{font:0.85em ui-monospace,monospace;background:#f1eee5;padding:1px 4px;border-radius:3px}pre{background:#f1eee5;padding:12px 14px;border-radius:6px;overflow:auto}pre code{background:none;padding:0}a{color:#9a5b00}a.back{font:13px system-ui,sans-serif}</style>
+</head>
+<body>
+<main>
+<p class="back"><a href="index.html">← The Golden Gap</a></p>
+<h1>The Golden Gap — methodology note</h1>
+<p><em>Prepared 2026-12-20 KST; checked and updated 2026-12-27 KST. Companion to the story page (<code>index.html</code>), the county table (<code>data/golden_gap_counties.csv</code>) and the summary numbers (<code>data/golden_gap_summary.json</code>).</em></p>
+<h2>1. Question</h2>
+<p>Where do America&#x27;s oldest counties and its federally designated primary care shortage areas overlap — and how large is that overlap in people, not just places?</p>
+<h2>2. Data sources (all public, downloaded 2026-12-20 KST)</h2>
+<table>
+<thead><tr><th>Source</th><th>What it provides</th><th>Vintage / extract</th><th>File (data/raw/)</th></tr></thead>
+<tbody>
+<tr><td>U.S. Census Bureau, County Population Estimates by Age and Sex</td><td>County population, residents 65+</td><td>Vintage 2025; YEAR 7 = July 1, 2025; YEAR 1 = April 1, 2020 estimates base</td><td><code>cc-est2025-agesex-all.csv</code></td></tr>
+<tr><td>County Health Rankings &amp; Roadmaps (University of Wisconsin Population Health Institute)</td><td>Primary care physicians per resident (NPPES provider registry), % rural, life expectancy, uninsured</td><td>2025 analytic data</td><td><code>chr_analytic_data2025.csv</code></td></tr>
+<tr><td>HRSA Data Warehouse, Health Professional Shortage Area — Primary Care detail</td><td>Active HPSA designations, type, score, designation population</td><td>Extract downloaded 2026-12-20; designation records last updated 2025-04-30 → 2026-12-16 in 992 of the 994 HPSA counties (Clay County, FL 2021-09-10 and Uintah County, UT 2019-07-01 are older)</td><td><code>hrsa_bcd_hpsa_fct_det_pc.xlsx</code></td></tr>
+<tr><td>U.S. Census Bureau 2025 Gazetteer</td><td>County internal points (lat/lon)</td><td>2025</td><td><code>2025_Gaz_counties_national.txt</code></td></tr>
+<tr><td>U.S. Census Bureau cartographic boundary file</td><td>County polygons for the map and site SVG</td><td>2025, 1:20,000,000</td><td><code>cb_2025_us_county_20m.zip</code></td></tr>
+</tbody>
+</table>
+<p>Source URLs and SHA-256 checksums: <code>data/raw/SOURCES.md</code>.</p>
+<h2>3. Definitions</h2>
+<ul>
+<li><strong>Aged county</strong> — share of residents 65 or older ≥ 20.0% (i.e., at least one in five), from the July 1, 2025 Census estimate.</li>
+<li><strong>Geographic primary care HPSA county</strong> — at least one HRSA record with <code>HPSA Status = Designated</code> and <code>Designation Type</code> in {HPSA Geographic, HPSA Geographic High Needs, Geographic HPSA}. Facility HPSAs (rural health clinics, FQHCs, correctional facilities, etc.) and population-group HPSAs (low-income, homeless, migrant) are excluded.</li>
+<li><strong>HPSA coverage</strong> — for each HPSA, its <code>HPSA Designation Population</code> is divided evenly across the counties it spans (65 HPSAs span more than one county). Coverage = sum of allocated populations / county population. Coverage above 1.0 is capped for display but not for classification.</li>
+<li><strong>Golden Gap county</strong> — aged county AND geographic HPSA county AND HPSA coverage ≥ 0.90 (the federal shortage area covers at least 9 in 10 residents).</li>
+<li><strong>Aged + partial HPSA</strong> — aged AND geographic HPSA county AND coverage &lt; 0.90.</li>
+<li><strong>Aged only</strong> — aged, no geographic HPSA.</li>
+<li><strong>HPSA only</strong> — geographic HPSA, not aged.</li>
+<li><strong>Neither</strong> — none of the above.</li>
+<li><strong>Primary care physicians per 100,000</strong> — County Health Rankings 2025 &quot;Primary Care Physicians raw value&quot; × 100,000. Available for 2,978 of 3,144 counties (missing for 166, including Connecticut&#x27;s nine planning regions, whose county-equivalent geography changed in 2022).</li>
+<li><strong>Golden Gap Index (used only in the interactive detail panel)</strong> — the mean of a county&#x27;s percentile rank on 65+ share and its percentile rank on inverse physician supply, × 100; blank where physician data are missing.</li>
+</ul>
+<h2>4. Processing steps (scripts/build_data.py)</h2>
+<p>1. Keep <code>SUMLEV = 50</code> records from the Census estimates file (3,144 counties / county equivalents in the 50 states and DC; Connecticut planning regions included). Build FIPS = STATE + COUNTY.</p>
+<p>2. Extract July 1, 2025 (<code>YEAR = 7</code>) and April 1, 2020 estimates base (<code>YEAR = 1</code>); compute 65+ share and the 2020→2025 change in percentage points.</p>
+<p>3. Filter HRSA to <code>Designated</code> + geographic types; deduplicate to one row per (HPSA ID, county); split each HPSA&#x27;s designated population across its counties; take the county&#x27;s maximum HPSA score and its allocated coverage.</p>
+<p>4. Join County Health Rankings 2025 by 5-digit FIPS. Negative population-to-physician ratios (flagged by CHR as unreliable) are treated as missing.</p>
+<p>5. Join 2025 gazetteer points for the map.</p>
+<p>6. Classify counties and compute summary tables (<code>data/golden_gap_summary.json</code>), the county table (<code>data/golden_gap_counties.csv</code>) and the compact web rows (<code>data/golden_gap_map.json</code>).</p>
+<h2>5. Headline numbers and where they come from</h2>
+<table>
+<thead><tr><th>Number</th><th>Value</th><th>Definition in <code>golden_gap_summary.json</code></th></tr></thead>
+<tbody>
+<tr><td>U.S. residents 65+ (July 1, 2025)</td><td>64,617,088 (18.91%)</td><td><code>national.pop65</code>, <code>national.share65_pct</code></td></tr>
+<tr><td>U.S. residents 65+ (April 1, 2020 base)</td><td>55,628,091 (16.78%)</td><td><code>national.pop65_2020</code>, <code>national.share65_2020_pct</code></td></tr>
+<tr><td>Growth 2020→2025</td><td>+8,988,997 (+2.13 pts)</td><td><code>national.pop65_growth</code></td></tr>
+<tr><td>Aged counties (65+ ≥ 20%)</td><td>2,127 (67.7% of counties)</td><td><code>national.aged_counties</code></td></tr>
+<tr><td>Geographic HPSA counties</td><td>994 (31.6%)</td><td><code>national.pc_hpsa_counties</code></td></tr>
+<tr><td>HPSA counties with ≥ 90% coverage</td><td>713</td><td><code>national.hpsa_coverage90_counties</code></td></tr>
+<tr><td>Older residents in geographic HPSA counties</td><td>16,186,944 (25.1% of U.S. 65+)</td><td><code>national.pc_hpsa_pop65</code></td></tr>
+<tr><td>Older residents in HPSA counties that are also aged</td><td>5,865,378</td><td><code>national.aged_and_any_hpsa_pop65</code></td></tr>
+<tr><td><strong>Golden Gap counties</strong></td><td><strong>554</strong> (17.6% of counties)</td><td><code>national.golden_gap_counties</code></td></tr>
+<tr><td>Golden Gap population / 65+ residents</td><td>10,506,862 / 2,576,535 (4.0% of U.S. 65+)</td><td><code>golden_gap_stats</code></td></tr>
+<tr><td>Median 65+ share, Golden Gap vs rest</td><td>24.7% vs 21.2%</td><td><code>golden_gap_stats.share65_median</code> / <code>rest_stats</code></td></tr>
+<tr><td>Median PCP per 100,000, Golden Gap vs rest</td><td>31.9 vs 49.7</td><td><code>golden_gap_stats.pcp_per100k_median</code> / <code>rest_stats</code></td></tr>
+<tr><td>Golden Gap counties that are ≥ 50% rural</td><td>90.1% (65.2%, 361 of 554, are 100% rural)</td><td>computed from <code>golden_gap_counties.csv</code> (<code>rural</code>)</td></tr>
+<tr><td>Counties with zero primary care physicians listed</td><td>232; 231,078 residents 65+</td><td><code>national.zero_pcp_counties</code></td></tr>
+<tr><td>Share of 65+ growth absorbed by HPSA counties</td><td>24.7% (2,224,016 people)</td><td><code>national.pop65_growth_in_hpsa_counties_pct</code></td></tr>
+<tr><td>Fastest-aging county (pop ≥ 10,000)</td><td>McCormick County, SC: 37.79% → 45.14% (+7.35 pts)</td><td><code>fastest_aging_counties_pop10k_plus[0]</code></td></tr>
+<tr><td>Largest Golden Gap county by 65+ residents</td><td>Mohave County, AZ: 78,551 (34.4%), HPSA score 18</td><td><code>top_golden_gap_by_pop65[0]</code></td></tr>
+</tbody>
+</table>
+<h2>6. Validation checks performed</h2>
+<ul>
+<li>County counts: 3,144 rows, unique FIPS, 50 states + DC; population total 341,784,857 matches the July 1, 2025 U.S. county sum in the source file.</li>
+<li>Aged counties + HPSA counties + overlaps reconcile: 554 + 183 + 1,390 + 257 + 760 = 3,144.</li>
+<li>Sum of category 65+ residents = 64,617,088 = national total.</li>
+<li>The 65+ share computed from raw components (AGE65PLUS_TOT / POPESTIMATE) re-adds to the reported share for every county.</li>
+<li>994 HPSA counties matched to Census geography (the 63 unmatched HRSA FIPS are territories outside the 50 states + DC).</li>
+<li>Physician rates: 2,978 counties have a non-missing, non-negative rate; 166 missing (incl. CT planning regions).</li>
+<li>Article spot-checks: McCormick, Goochland, Northampton, Mohave, Catron, Tensas, Quitman, Bullock, HPSA scores, state totals — all match <code>golden_gap_counties.csv</code>.</li>
+<li>HPSA last-update dates: among the 994 HPSA counties, 992 carry a latest HPSA record last updated between 2025-04-30 and 2026-12-16; Clay County, FL (2021-09-10) and Uintah County, UT (2019-07-01) are older (both are HPSA-only, not Golden Gap).</li>
+<li>Connecticut planning regions: 9 of 9 lack a County Health Rankings physician rate; 2 of the 554 Golden Gap counties are planning regions (Northeastern Connecticut, Northwest Hills).</li>
+<li>Rural share: 499 of 554 Golden Gap counties (90.1%) are ≥ 50% rural; 361 (65.2%) are exactly 100% rural (368, 66.4%, are ≥ 99%).</li>
+<li>Rebuild check (2026-12-27): re-running <code>scripts/build_data.py</code>, <code>scripts/make_charts.py</code> and <code>scripts/build_site.py</code> reproduces the CSV, JSON, PNG and index.html byte-for-byte.</li>
+</ul>
+<h2>7. Limitations (also in the story)</h2>
+<p>1. <strong>Physician counts are not capacity.</strong> County Health Rankings counts physicians through the national provider registry (NPPES) by practice address; it does not measure appointments, hours, Medicare acceptance, or geriatric training.</p>
+<p>2. <strong>Patients cross county lines.</strong> A county with zero listed primary care physicians may be served by clinics in neighboring counties; a county with a high ratio may still have long waits.</p>
+<p>3. <strong>HPSA is an administrative measure.</strong> HRSA designation follows federal criteria (42 CFR Part 5, Appendix A): a population-to-primary-care-physician ratio of at least 3,500:1, or between 3,000:1 and 3,500:1 where the area also shows unusually high need (poverty, infant health) or insufficient capacity; scores are 0–25, higher meaning greater shortage. In 992 of the 994 HPSA counties the designation records used here were last updated April 2025–December 2026; Clay County, Florida (2021) and Uintah County, Utah (2019) carry older last-update dates.</p>
+<p>4. <strong>Partial-county designations.</strong> 994 counties contain a geographic HPSA, but only 713 have coverage ≥ 90%; the remainder have a HPSA covering part of the county. Coverage is estimated by splitting a multi-county HPSA&#x27;s designated population evenly across its counties.</p>
+<p>5. <strong>Estimates, not a census.</strong> 65+ shares are Vintage 2025 estimates (July 1, 2025); the trend compares to the April 1, 2020 estimates base (a 5-year-and-3-month gap).</p>
+<p>6. <strong>Weak overall correlation.</strong> Across all counties the correlation between 65+ share and PCP per 100,000 is about −0.03. Aging alone does not predict physician supply; the overlap is specific to shortage-designated counties.</p>
+<p>7. <strong>Connecticut.</strong> Its nine planning regions have no County Health Rankings physician rate (the rate is listed as missing), and 2 of the 554 Golden Gap counties are Connecticut planning regions (Northeastern Connecticut and Northwest Hills).</p>
+<p>8. <strong>No causal claim.</strong> The piece describes overlap, not causes; it does not evaluate whether HPSA designation improved access.</p>
+<h2>8. Reproducing</h2>
+<p>The published package carries the derived data (<code>data/</code>), the scripts (<code>scripts/</code>) and this note; the scripts are the ones used in the working folder, which also holds the article source and the <code>charts/</code> folder. The five original source files (about 45 MB) are not redistributed here; their official URLs and SHA-256 checksums are in <code>data/raw/SOURCES.md</code>. To reproduce from scratch, download them into <code>data/raw/</code> and run from the working folder:</p>
+<pre><code>python3 scripts/build_data.py      # data/*.csv, *.json from data/raw/
+python3 scripts/make_charts.py     # charts/*.png
+python3 scripts/build_site.py      # index.html (draft banner on until --final --author &quot;Name&quot; is passed)
+python3 scripts/audit_site.py      # pre-publication checks (links, personal data, placeholders, zip sync)
+python3 scripts/package_site.py    # Golden_Gap_site.zip from site/</code></pre>
+<p>Requires Python 3.12 with pandas, numpy, matplotlib, openpyxl, pyshp (installed 2026-12-20: pyshp 3.2.0).</p>
+<p>Re-run check (2026-12-27): <code>build_data.py</code>, <code>make_charts.py</code> and <code>build_site.py</code> reproduced the county table, summary, map rows, five charts and index.html byte-for-byte.</p>
+</main>
+</body>
+</html>

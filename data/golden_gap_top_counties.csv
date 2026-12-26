@@ -1,0 +1,16 @@
+Rank,County,State,Population,Residents 65+,Share 65+ (%),Change 2020-2025 (pp),PCP per 100k,HPSA score,HPSA coverage
+1,Mohave County,Arizona,228102,78551,34.44,3.49,53.3,18.0,0.93
+2,Thurston County,Washington,304261,62678,20.6,2.38,87.3,12.0,0.96
+3,Kitsap County,Washington,283374,62136,21.93,3.02,67.4,13.0,0.95
+4,Hawaii County,Hawaii,210043,54647,26.02,3.5,76.9,15.0,0.96
+5,Whatcom County,Washington,236392,49331,20.87,2.3,94.0,11.0,0.94
+6,Maui County,Hawaii,160592,36953,23.01,3.93,83.4,10.0,1.01
+7,Skagit County,Washington,132975,33194,24.96,2.62,81.9,13.0,0.97
+8,Nevada County,California,101911,30977,30.4,2.48,72.5,9.0,0.95
+9,Northwest Hills Planning Region,Connecticut,114690,30719,26.78,3.77,,9.0,0.97
+10,Island County,Washington,85657,26051,30.41,4.32,44.6,15.0,0.98
+11,Cowlitz County,Washington,114885,24623,21.43,1.67,55.6,13.0,0.96
+12,LaSalle County,Illinois,107773,24451,22.69,2.98,37.6,8.0,0.98
+13,Franklin County,Missouri,108090,23599,21.83,3.27,59.9,8.0,0.96
+14,Bedford County,Virginia,83059,21558,25.96,3.46,74.9,7.0,0.96
+15,Northeastern Connecticut Planning Region,Connecticut,98096,21477,21.89,3.4,,8.0,0.97

@@ -1,0 +1,923 @@
+{
+  "generated_at": "2026-12-20 KST",
+  "title": "The Golden Gap",
+  "definitions": {
+    "aged": "share of residents 65+ >= 20.0% (Census Vintage 2025, July 1, 2025)",
+    "pc_hpsa": "county contains >= 1 active HRSA geographic primary care HPSA (HPSA Status = Designated)",
+    "hpsa_coverage": "allocated HPSA designation population / county population",
+    "golden_gap": "aged AND pc_hpsa AND hpsa_coverage >= 0.90",
+    "aged_partial": "aged AND pc_hpsa AND hpsa_coverage < 0.90",
+    "aged_only": "aged AND NOT pc_hpsa",
+    "hpsa_only": "NOT aged AND pc_hpsa",
+    "neither": "neither aged nor pc_hpsa",
+    "gap_index": "0-100 mean percentile rank of share 65+ and inverse PCP per 100k (2,978 counties with PCP data)"
+  },
+  "sources": {
+    "population": "U.S. Census Bureau, Vintage 2025 County Population Estimates by Age and Sex (cc-est2025-agesex-all.csv)",
+    "physicians": "County Health Rankings & Roadmaps 2025 analytic data (Primary Care Physicians; NPPES-based)",
+    "hpsa": "HRSA Data Warehouse, HPSA Primary Care detail (BCD_HPSA_FCT_DET_PC; extract downloaded 2026-12-20 KST; designation last update 2026-12-16)",
+    "geometry": "U.S. Census Bureau 2025 Gazetteer county internal points"
+  },
+  "national": {
+    "counties": 3144,
+    "pop": 341784857,
+    "pop65": 64617088,
+    "share65_pct": 18.91,
+    "pop65_2020": 55628091,
+    "share65_2020_pct": 16.78,
+    "pop65_growth": 8988997,
+    "share65_growth_pp": 2.13,
+    "share65_median_county": 22.0,
+    "pcp_per100k_median": 46.6,
+    "aged_counties": 2127,
+    "pc_hpsa_counties": 994,
+    "golden_gap_counties": 554,
+    "aged_partial_counties": 183,
+    "aged_and_any_hpsa_counties": 737,
+    "aged_and_any_hpsa_pop65": 5865378,
+    "golden_gap_pop65": 2576535,
+    "golden_gap_pop": 10506862,
+    "golden_gap_share_of_us_pop65_pct": 4.0,
+    "pc_hpsa_share_of_us_pop65_pct": 25.1,
+    "pc_hpsa_pop65": 16186944,
+    "hpsa_coverage90_counties": 713,
+    "hpsa_among_aged_share_pct": 34.6,
+    "aged_share_of_hpsa_counties_pct": 74.1,
+    "zero_pcp_counties": 232,
+    "zero_pcp_pop65": 231078,
+    "pop65_growth_in_hpsa_counties_pct": 24.7,
+    "pop65_growth_in_hpsa_counties": 2224016
+  },
+  "categories": {
+    "golden_gap": {
+      "counties": 554,
+      "pop": 10506862,
+      "pop65": 2576535,
+      "share65_median": 24.7,
+      "pcp_per100k_median": 31.9,
+      "rural_median": 100.0,
+      "hpsa_score_median": 13.0,
+      "d65_pp_median": 2.57,
+      "life_exp_median": 75.4
+    },
+    "aged_partial": {
+      "counties": 183,
+      "pop": 13560503,
+      "pop65": 3288843,
+      "share65_median": 24.4,
+      "pcp_per100k_median": 42.5,
+      "rural_median": 81.8,
+      "hpsa_score_median": 13.0,
+      "d65_pp_median": 2.74,
+      "life_exp_median": 76.4
+    },
+    "aged_only": {
+      "counties": 1390,
+      "pop": 86594453,
+      "pop65": 20332450,
+      "share65_median": 23.3,
+      "pcp_per100k_median": 49.2,
+      "rural_median": 70.3,
+      "hpsa_score_median": null,
+      "d65_pp_median": 2.3,
+      "life_exp_median": 75.1
+    },
+    "hpsa_only": {
+      "counties": 257,
+      "pop": 62189512,
+      "pop65": 10321566,
+      "share65_median": 17.3,
+      "pcp_per100k_median": 36.0,
+      "rural_median": 53.7,
+      "hpsa_score_median": 13.0,
+      "d65_pp_median": 1.78,
+      "life_exp_median": 75.4
+    },
+    "neither": {
+      "counties": 760,
+      "pop": 168933527,
+      "pop65": 28097694,
+      "share65_median": 17.9,
+      "pcp_per100k_median": 56.2,
+      "rural_median": 31.6,
+      "hpsa_score_median": null,
+      "d65_pp_median": 1.81,
+      "life_exp_median": 75.2
+    }
+  },
+  "golden_gap_stats": {
+    "counties": 554,
+    "pop": 10506862,
+    "pop65": 2576535,
+    "share65_median": 24.7,
+    "pcp_per100k_median": 31.9,
+    "rural_median": 100.0,
+    "hpsa_score_median": 13.0,
+    "d65_pp_median": 2.57,
+    "life_exp_median": 75.4
+  },
+  "rest_stats": {
+    "counties": 2590,
+    "pop": 331277995,
+    "pop65": 62040553,
+    "share65_median": 21.2,
+    "pcp_per100k_median": 49.7,
+    "rural_median": 59.6,
+    "hpsa_score_median": 13.0,
+    "d65_pp_median": 2.09,
+    "life_exp_median": 75.3
+  },
+  "top_golden_gap_by_pop65": [
+    {
+      "fips": "04015",
+      "state": "Arizona",
+      "county": "Mohave County",
+      "pop": 228102,
+      "pop65": 78551,
+      "share65": 34.44,
+      "d65_pp": 3.49,
+      "pcp_per100k": 53.3,
+      "hpsa_score": 18.0,
+      "hpsa_cov": 0.93,
+      "gap_index": 69.4
+    },
+    {
+      "fips": "53067",
+      "state": "Washington",
+      "county": "Thurston County",
+      "pop": 304261,
+      "pop65": 62678,
+      "share65": 20.6,
+      "d65_pp": 2.38,
+      "pcp_per100k": 87.3,
+      "hpsa_score": 12.0,
+      "hpsa_cov": 0.96,
+      "gap_index": 25.4
+    },
+    {
+      "fips": "53035",
+      "state": "Washington",
+      "county": "Kitsap County",
+      "pop": 283374,
+      "pop65": 62136,
+      "share65": 21.93,
+      "d65_pp": 3.02,
+      "pcp_per100k": 67.4,
+      "hpsa_score": 13.0,
+      "hpsa_cov": 0.95,
+      "gap_index": 38.3
+    },
+    {
+      "fips": "15001",
+      "state": "Hawaii",
+      "county": "Hawaii County",
+      "pop": 210043,
+      "pop65": 54647,
+      "share65": 26.02,
+      "d65_pp": 3.5,
+      "pcp_per100k": 76.9,
+      "hpsa_score": 15.0,
+      "hpsa_cov": 0.96,
+      "gap_index": 50.3
+    },
+    {
+      "fips": "53073",
+      "state": "Washington",
+      "county": "Whatcom County",
+      "pop": 236392,
+      "pop65": 49331,
+      "share65": 20.87,
+      "d65_pp": 2.3,
+      "pcp_per100k": 94.0,
+      "hpsa_score": 11.0,
+      "hpsa_cov": 0.94,
+      "gap_index": 25.4
+    },
+    {
+      "fips": "15009",
+      "state": "Hawaii",
+      "county": "Maui County",
+      "pop": 160592,
+      "pop65": 36953,
+      "share65": 23.01,
+      "d65_pp": 3.93,
+      "pcp_per100k": 83.4,
+      "hpsa_score": 10.0,
+      "hpsa_cov": 1.01,
+      "gap_index": 37.5
+    },
+    {
+      "fips": "53057",
+      "state": "Washington",
+      "county": "Skagit County",
+      "pop": 132975,
+      "pop65": 33194,
+      "share65": 24.96,
+      "d65_pp": 2.62,
+      "pcp_per100k": 81.9,
+      "hpsa_score": 13.0,
+      "hpsa_cov": 0.97,
+      "gap_index": 45.7
+    },
+    {
+      "fips": "06057",
+      "state": "California",
+      "county": "Nevada County",
+      "pop": 101911,
+      "pop65": 30977,
+      "share65": 30.4,
+      "d65_pp": 2.48,
+      "pcp_per100k": 72.5,
+      "hpsa_score": 9.0,
+      "hpsa_cov": 0.95,
+      "gap_index": 58.5
+    },
+    {
+      "fips": "09160",
+      "state": "Connecticut",
+      "county": "Northwest Hills Planning Region",
+      "pop": 114690,
+      "pop65": 30719,
+      "share65": 26.78,
+      "d65_pp": 3.77,
+      "pcp_per100k": null,
+      "hpsa_score": 9.0,
+      "hpsa_cov": 0.97,
+      "gap_index": null
+    },
+    {
+      "fips": "53029",
+      "state": "Washington",
+      "county": "Island County",
+      "pop": 85657,
+      "pop65": 26051,
+      "share65": 30.41,
+      "d65_pp": 4.32,
+      "pcp_per100k": 44.6,
+      "hpsa_score": 15.0,
+      "hpsa_cov": 0.98,
+      "gap_index": 73.3
+    },
+    {
+      "fips": "53015",
+      "state": "Washington",
+      "county": "Cowlitz County",
+      "pop": 114885,
+      "pop65": 24623,
+      "share65": 21.43,
+      "d65_pp": 1.67,
+      "pcp_per100k": 55.6,
+      "hpsa_score": 13.0,
+      "hpsa_cov": 0.96,
+      "gap_index": 41.6
+    },
+    {
+      "fips": "17099",
+      "state": "Illinois",
+      "county": "LaSalle County",
+      "pop": 107773,
+      "pop65": 24451,
+      "share65": 22.69,
+      "d65_pp": 2.98,
+      "pcp_per100k": 37.6,
+      "hpsa_score": 8.0,
+      "hpsa_cov": 0.98,
+      "gap_index": 60.3
+    },
+    {
+      "fips": "29071",
+      "state": "Missouri",
+      "county": "Franklin County",
+      "pop": 108090,
+      "pop65": 23599,
+      "share65": 21.83,
+      "d65_pp": 3.27,
+      "pcp_per100k": 59.9,
+      "hpsa_score": 8.0,
+      "hpsa_cov": 0.96,
+      "gap_index": 41.0
+    },
+    {
+      "fips": "51019",
+      "state": "Virginia",
+      "county": "Bedford County",
+      "pop": 83059,
+      "pop65": 21558,
+      "share65": 25.96,
+      "d65_pp": 3.46,
+      "pcp_per100k": 74.9,
+      "hpsa_score": 7.0,
+      "hpsa_cov": 0.96,
+      "gap_index": 50.9
+    },
+    {
+      "fips": "09150",
+      "state": "Connecticut",
+      "county": "Northeastern Connecticut Planning Region",
+      "pop": 98096,
+      "pop65": 21477,
+      "share65": 21.89,
+      "d65_pp": 3.4,
+      "pcp_per100k": null,
+      "hpsa_score": 8.0,
+      "hpsa_cov": 0.97,
+      "gap_index": null
+    }
+  ],
+  "top_golden_gap_by_share65": [
+    {
+      "fips": "35003",
+      "state": "New Mexico",
+      "county": "Catron County",
+      "pop": 3827,
+      "pop65": 1748,
+      "share65": 45.68,
+      "d65_pp": 2.48,
+      "pcp_per100k": null,
+      "hpsa_score": 17.0,
+      "hpsa_cov": 0.95,
+      "gap_index": null
+    },
+    {
+      "fips": "53031",
+      "state": "Washington",
+      "county": "Jefferson County",
+      "pop": 33970,
+      "pop65": 15013,
+      "share65": 44.19,
+      "d65_pp": 5.14,
+      "pcp_per100k": 83.3,
+      "hpsa_score": 16.0,
+      "hpsa_cov": 1.61,
+      "gap_index": 57.7
+    },
+    {
+      "fips": "51103",
+      "state": "Virginia",
+      "county": "Lancaster County",
+      "pop": 10995,
+      "pop65": 4567,
+      "share65": 41.54,
+      "d65_pp": 3.49,
+      "pcp_per100k": 36.6,
+      "hpsa_score": 12.0,
+      "hpsa_cov": 1.03,
+      "gap_index": 82.4
+    },
+    {
+      "fips": "51091",
+      "state": "Virginia",
+      "county": "Highland County",
+      "pop": 2318,
+      "pop65": 936,
+      "share65": 40.38,
+      "d65_pp": 5.6,
+      "pcp_per100k": 134.8,
+      "hpsa_score": 13.0,
+      "hpsa_cov": 0.97,
+      "gap_index": 51.1
+    },
+    {
+      "fips": "51133",
+      "state": "Virginia",
+      "county": "Northumberland County",
+      "pop": 12557,
+      "pop65": 5022,
+      "share65": 39.99,
+      "d65_pp": 2.33,
+      "pcp_per100k": 83.1,
+      "hpsa_score": 12.0,
+      "hpsa_cov": 0.9,
+      "gap_index": 57.7
+    },
+    {
+      "fips": "53055",
+      "state": "Washington",
+      "county": "San Juan County",
+      "pop": 18577,
+      "pop65": 7173,
+      "share65": 38.61,
+      "d65_pp": 4.12,
+      "pcp_per100k": 64.7,
+      "hpsa_score": 9.0,
+      "hpsa_cov": 0.97,
+      "gap_index": 64.4
+    },
+    {
+      "fips": "35051",
+      "state": "New Mexico",
+      "county": "Sierra County",
+      "pop": 11395,
+      "pop65": 4396,
+      "share65": 38.58,
+      "d65_pp": 2.88,
+      "pcp_per100k": 43.5,
+      "hpsa_score": 10.0,
+      "hpsa_cov": 0.99,
+      "gap_index": 77.1
+    },
+    {
+      "fips": "41069",
+      "state": "Oregon",
+      "county": "Wheeler County",
+      "pop": 1472,
+      "pop65": 563,
+      "share65": 38.25,
+      "d65_pp": 2.09,
+      "pcp_per100k": 0.0,
+      "hpsa_score": 15.0,
+      "hpsa_cov": 1.15,
+      "gap_index": 99.1
+    },
+    {
+      "fips": "36041",
+      "state": "New York",
+      "county": "Hamilton County",
+      "pop": 5006,
+      "pop65": 1913,
+      "share65": 38.21,
+      "d65_pp": 3.93,
+      "pcp_per100k": 39.1,
+      "hpsa_score": 9.0,
+      "hpsa_cov": 1.01,
+      "gap_index": 80.3
+    },
+    {
+      "fips": "55125",
+      "state": "Wisconsin",
+      "county": "Vilas County",
+      "pop": 23761,
+      "pop65": 8808,
+      "share65": 37.07,
+      "d65_pp": 3.63,
+      "pcp_per100k": 72.3,
+      "hpsa_score": 12.0,
+      "hpsa_cov": 0.97,
+      "gap_index": 61.5
+    },
+    {
+      "fips": "55051",
+      "state": "Wisconsin",
+      "county": "Iron County",
+      "pop": 6127,
+      "pop65": 2263,
+      "share65": 36.93,
+      "d65_pp": 4.93,
+      "pcp_per100k": 16.2,
+      "hpsa_score": 15.0,
+      "hpsa_cov": 0.98,
+      "gap_index": 94.7
+    },
+    {
+      "fips": "26141",
+      "state": "Michigan",
+      "county": "Presque Isle County",
+      "pop": 13128,
+      "pop65": 4803,
+      "share65": 36.59,
+      "d65_pp": 3.75,
+      "pcp_per100k": 15.3,
+      "hpsa_score": 13.0,
+      "hpsa_cov": 0.99,
+      "gap_index": 95.0
+    },
+    {
+      "fips": "13239",
+      "state": "Georgia",
+      "county": "Quitman County",
+      "pop": 2254,
+      "pop65": 818,
+      "share65": 36.29,
+      "d65_pp": 5.49,
+      "pcp_per100k": null,
+      "hpsa_score": 19.0,
+      "hpsa_cov": 0.93,
+      "gap_index": null
+    },
+    {
+      "fips": "08027",
+      "state": "Colorado",
+      "county": "Custer County",
+      "pop": 5590,
+      "pop65": 2027,
+      "share65": 36.26,
+      "d65_pp": 2.14,
+      "pcp_per100k": 19.8,
+      "hpsa_score": 14.0,
+      "hpsa_cov": 0.91,
+      "gap_index": 92.8
+    },
+    {
+      "fips": "32005",
+      "state": "Nevada",
+      "county": "Douglas County",
+      "pop": 50111,
+      "pop65": 18161,
+      "share65": 36.24,
+      "d65_pp": 5.45,
+      "pcp_per100k": 52.1,
+      "hpsa_score": 13.0,
+      "hpsa_cov": 1.09,
+      "gap_index": 70.7
+    }
+  ],
+  "fastest_aging_counties_pop10k_plus": [
+    {
+      "fips": "45065",
+      "state": "South Carolina",
+      "county": "McCormick County",
+      "pop": 10215,
+      "share65_2020": 37.79,
+      "share65": 45.14,
+      "d65_pp": 7.35,
+      "pcp_per100k": 51.2,
+      "pc_hpsa": false,
+      "golden_gap": false
+    },
+    {
+      "fips": "51075",
+      "state": "Virginia",
+      "county": "Goochland County",
+      "pop": 29187,
+      "share65_2020": 23.12,
+      "share65": 30.35,
+      "d65_pp": 7.23,
+      "pcp_per100k": 70.6,
+      "pc_hpsa": false,
+      "golden_gap": false
+    },
+    {
+      "fips": "51131",
+      "state": "Virginia",
+      "county": "Northampton County",
+      "pop": 11879,
+      "share65_2020": 27.73,
+      "share65": 33.94,
+      "d65_pp": 6.21,
+      "pcp_per100k": 107.6,
+      "pc_hpsa": false,
+      "golden_gap": false
+    },
+    {
+      "fips": "37091",
+      "state": "North Carolina",
+      "county": "Hertford County",
+      "pop": 19015,
+      "share65_2020": 21.31,
+      "share65": 27.1,
+      "d65_pp": 5.79,
+      "pcp_per100k": 61.1,
+      "pc_hpsa": false,
+      "golden_gap": false
+    },
+    {
+      "fips": "55013",
+      "state": "Wisconsin",
+      "county": "Burnett County",
+      "pop": 17223,
+      "share65_2020": 29.79,
+      "share65": 35.49,
+      "d65_pp": 5.7,
+      "pcp_per100k": 17.9,
+      "pc_hpsa": false,
+      "golden_gap": false
+    },
+    {
+      "fips": "45053",
+      "state": "South Carolina",
+      "county": "Jasper County",
+      "pop": 38533,
+      "share65_2020": 22.46,
+      "share65": 27.96,
+      "d65_pp": 5.5,
+      "pcp_per100k": 23.1,
+      "pc_hpsa": true,
+      "golden_gap": true
+    },
+    {
+      "fips": "32005",
+      "state": "Nevada",
+      "county": "Douglas County",
+      "pop": 50111,
+      "share65_2020": 30.79,
+      "share65": 36.24,
+      "d65_pp": 5.45,
+      "pcp_per100k": 52.1,
+      "pc_hpsa": true,
+      "golden_gap": true
+    },
+    {
+      "fips": "33003",
+      "state": "New Hampshire",
+      "county": "Carroll County",
+      "pop": 52784,
+      "share65_2020": 29.96,
+      "share65": 35.17,
+      "d65_pp": 5.21,
+      "pcp_per100k": 81.6,
+      "pc_hpsa": true,
+      "golden_gap": false
+    },
+    {
+      "fips": "30009",
+      "state": "Montana",
+      "county": "Carbon County",
+      "pop": 11466,
+      "share65_2020": 25.84,
+      "share65": 31.03,
+      "d65_pp": 5.19,
+      "pcp_per100k": 64.5,
+      "pc_hpsa": false,
+      "golden_gap": false
+    },
+    {
+      "fips": "34009",
+      "state": "New Jersey",
+      "county": "Cape May County",
+      "pop": 93390,
+      "share65_2020": 27.88,
+      "share65": 33.06,
+      "d65_pp": 5.18,
+      "pcp_per100k": 53.3,
+      "pc_hpsa": true,
+      "golden_gap": false
+    },
+    {
+      "fips": "04012",
+      "state": "Arizona",
+      "county": "La Paz County",
+      "pop": 16711,
+      "share65_2020": 33.44,
+      "share65": 38.59,
+      "d65_pp": 5.15,
+      "pcp_per100k": 36.6,
+      "pc_hpsa": true,
+      "golden_gap": false
+    },
+    {
+      "fips": "53031",
+      "state": "Washington",
+      "county": "Jefferson County",
+      "pop": 33970,
+      "share65_2020": 39.05,
+      "share65": 44.19,
+      "d65_pp": 5.14,
+      "pcp_per100k": 83.3,
+      "pc_hpsa": true,
+      "golden_gap": true
+    },
+    {
+      "fips": "55007",
+      "state": "Wisconsin",
+      "county": "Bayfield County",
+      "pop": 16787,
+      "share65_2020": 29.75,
+      "share65": 34.85,
+      "d65_pp": 5.1,
+      "pcp_per100k": 42.9,
+      "pc_hpsa": false,
+      "golden_gap": false
+    },
+    {
+      "fips": "44009",
+      "state": "Rhode Island",
+      "county": "Washington County",
+      "pop": 129795,
+      "share65_2020": 22.71,
+      "share65": 27.72,
+      "d65_pp": 5.01,
+      "pcp_per100k": 81.9,
+      "pc_hpsa": true,
+      "golden_gap": false
+    },
+    {
+      "fips": "06105",
+      "state": "California",
+      "county": "Trinity County",
+      "pop": 15720,
+      "share65_2020": 25.04,
+      "share65": 30.05,
+      "d65_pp": 5.01,
+      "pcp_per100k": 18.7,
+      "pc_hpsa": true,
+      "golden_gap": true
+    }
+  ],
+  "states_golden_gap": [
+    {
+      "state": "Texas",
+      "counties": 54,
+      "pop65": 146705
+    },
+    {
+      "state": "Minnesota",
+      "counties": 36,
+      "pop65": 164087
+    },
+    {
+      "state": "Virginia",
+      "counties": 36,
+      "pop65": 194686
+    },
+    {
+      "state": "Illinois",
+      "counties": 26,
+      "pop65": 131487
+    },
+    {
+      "state": "Iowa",
+      "counties": 25,
+      "pop65": 90900
+    },
+    {
+      "state": "Alabama",
+      "counties": 24,
+      "pop65": 96661
+    },
+    {
+      "state": "Indiana",
+      "counties": 23,
+      "pop65": 101777
+    },
+    {
+      "state": "North Dakota",
+      "counties": 21,
+      "pop65": 18667
+    },
+    {
+      "state": "Nebraska",
+      "counties": 21,
+      "pop65": 19705
+    },
+    {
+      "state": "Kentucky",
+      "counties": 20,
+      "pop65": 62388
+    },
+    {
+      "state": "South Dakota",
+      "counties": 20,
+      "pop65": 22143
+    },
+    {
+      "state": "Montana",
+      "counties": 17,
+      "pop65": 17866
+    },
+    {
+      "state": "Washington",
+      "counties": 17,
+      "pop65": 337614
+    },
+    {
+      "state": "Mississippi",
+      "counties": 16,
+      "pop65": 45092
+    },
+    {
+      "state": "Louisiana",
+      "counties": 16,
+      "pop65": 67971
+    },
+    {
+      "state": "South Carolina",
+      "counties": 15,
+      "pop65": 93761
+    },
+    {
+      "state": "Georgia",
+      "counties": 15,
+      "pop65": 37352
+    },
+    {
+      "state": "New Mexico",
+      "counties": 13,
+      "pop65": 40801
+    },
+    {
+      "state": "Missouri",
+      "counties": 13,
+      "pop65": 73199
+    },
+    {
+      "state": "Colorado",
+      "counties": 13,
+      "pop65": 26516
+    },
+    {
+      "state": "Ohio",
+      "counties": 11,
+      "pop65": 100809
+    },
+    {
+      "state": "California",
+      "counties": 11,
+      "pop65": 111958
+    },
+    {
+      "state": "Wisconsin",
+      "counties": 10,
+      "pop65": 62627
+    },
+    {
+      "state": "Kansas",
+      "counties": 8,
+      "pop65": 10676
+    },
+    {
+      "state": "Wyoming",
+      "counties": 8,
+      "pop65": 18105
+    },
+    {
+      "state": "Arkansas",
+      "counties": 8,
+      "pop65": 16940
+    },
+    {
+      "state": "West Virginia",
+      "counties": 6,
+      "pop65": 32485
+    },
+    {
+      "state": "Oregon",
+      "counties": 6,
+      "pop65": 34074
+    },
+    {
+      "state": "Oklahoma",
+      "counties": 5,
+      "pop65": 10738
+    },
+    {
+      "state": "Tennessee",
+      "counties": 5,
+      "pop65": 22527
+    },
+    {
+      "state": "Nevada",
+      "counties": 5,
+      "pop65": 26457
+    },
+    {
+      "state": "Idaho",
+      "counties": 5,
+      "pop65": 7967
+    },
+    {
+      "state": "Michigan",
+      "counties": 4,
+      "pop65": 23867
+    },
+    {
+      "state": "Utah",
+      "counties": 4,
+      "pop65": 3771
+    },
+    {
+      "state": "Hawaii",
+      "counties": 3,
+      "pop65": 109693
+    },
+    {
+      "state": "North Carolina",
+      "counties": 3,
+      "pop65": 13004
+    },
+    {
+      "state": "Vermont",
+      "counties": 3,
+      "pop65": 11825
+    },
+    {
+      "state": "Florida",
+      "counties": 2,
+      "pop65": 30226
+    },
+    {
+      "state": "Connecticut",
+      "counties": 2,
+      "pop65": 52196
+    },
+    {
+      "state": "Alaska",
+      "counties": 1,
+      "pop65": 165
+    },
+    {
+      "state": "Arizona",
+      "counties": 1,
+      "pop65": 78551
+    },
+    {
+      "state": "New York",
+      "counties": 1,
+      "pop65": 1913
+    },
+    {
+      "state": "Massachusetts",
+      "counties": 1,
+      "pop65": 6583
+    }
+  ]
+}

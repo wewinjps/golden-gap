@@ -1,0 +1,6 @@
+Category,Counties,Population,Residents 65+,Median 65+ share (%),Median PCP per 100k,Median rural share (%),Median HPSA score
+golden_gap,554,10506862,2576535,24.7,31.9,100.0,13.0
+aged_partial,183,13560503,3288843,24.4,42.5,81.8,13.0
+aged_only,1390,86594453,20332450,23.3,49.2,70.3,
+hpsa_only,257,62189512,10321566,17.3,36.0,53.7,13.0
+neither,760,168933527,28097694,17.9,56.2,31.6,

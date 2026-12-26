@@ -1,0 +1,19 @@
+Metric,Value,Note
+"US residents 65+ (July 1, 2025)",64617088,Census Vintage 2025 county estimates
+US share 65+ (%),18.91,2020 base: 16.78%
+"US residents 65+ (April 1, 2020 base)",55628091,
+Growth in 65+ 2020-2025,8988997,+2.13 pp
+Counties,3144,50 states + DC
+Aged counties (65+ >= 20%),2127,
+Geographic primary care HPSA counties,994,active Designated HRSA geographic HPSA
+HPSA counties with >=90% coverage,713,
+Golden Gap counties,554,aged + geographic HPSA covering >=90% of county
+Aged + partial HPSA counties,183,
+Aged and any HPSA counties,737,65+ residents: 5865378
+Golden Gap residents 65+,2576535,4.0% of US 65+
+HPSA counties residents 65+,16186944,25.1% of US 65+
+Share of HPSA counties that are aged (%),74.1,
+"Median PCP per 100k, Golden Gap",31.9,rest: 49.7
+"Median PCP per 100k, all counties",46.6,
+Zero-PCP counties,232,65+ residents: 231078
+65+ growth absorbed by HPSA counties (%),24.7,2224016 people
